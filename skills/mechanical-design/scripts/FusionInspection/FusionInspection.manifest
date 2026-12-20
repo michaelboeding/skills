@@ -1,0 +1,9 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "id": "9ddab9c9-8882-4fb9-add2-9ddef5820728",
+  "author": "Michael Boeding",
+  "description": {"": "Inspect the active design and write a new local JSON inventory. No model changes."},
+  "version": "1.0.0",
+  "supportedOS": "windows|mac"
+}

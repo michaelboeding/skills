@@ -41,6 +41,10 @@ Ensure the product can be manufactured efficiently:
    - Geographic factors
    - Risk mitigation
 
+## Engineering handoff
+
+For a fit prototype use `3d-printing`. Route plastic part DFM to `injection-molding`, physical tooling to `mold-design` and supplier quote preparation to `manufacturing-rfq` through the product engineer. Pass the part revision, intended process, grade, volumes, approved mark locations, open risks and cost basis. Distinguish proposed and verified values. Return unresolved requirements to the design owner before a tooling decision.
+
 ## Output Format
 
 ```json

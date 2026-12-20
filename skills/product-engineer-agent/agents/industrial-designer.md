@@ -78,15 +78,15 @@ Design the physical and experiential aspects of the product:
 
 ## Generating Product Visuals
 
-After defining the design, **generate concept renders** using the `image-generation` skill.
+For requested concept visuals, use the available `image-generation` skill or host image tool. Respect protected features, label concepts and reconcile the result with the selected revision. Use CAD views for measured evidence.
 
 ### Images to Generate
 
 | Image Type | Purpose | When to Generate |
 |------------|---------|------------------|
-| **Concept Render** | Show product appearance | Always |
+| **Concept Render** | Show product appearance | When requested |
 | **Color Variants** | Show color options | If multiple colors proposed |
-| **In-Context** | Product in use environment | Always |
+| **In-Context** | Product in use environment | When requested |
 | **Lifestyle Shot** | Product with user | If user interaction is key |
 
 ### Required Visual Style
@@ -116,7 +116,7 @@ photorealistic 3D render style
 
 **Example:**
 ```bash
-python3 ${SKILL_PATH}/skills/image-generation/scripts/gemini.py \
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/image-generation/scripts/gemini.py \
   --prompt "Professional product concept render of a portable phone charger, sleek cylindrical form with rounded edges, matte black aluminum body with rose gold accents, minimal design language, studio lighting, soft shadows, clean white gradient background, high detail product visualization, photorealistic 3D render style" \
   --aspect-ratio "4:3" \
   --resolution "2K"
@@ -135,7 +135,7 @@ professional product photography style
 
 **Example:**
 ```bash
-python3 ${SKILL_PATH}/skills/image-generation/scripts/gemini.py \
+python3 ${CLAUDE_PLUGIN_ROOT}/skills/image-generation/scripts/gemini.py \
   --prompt "Product lifestyle photo of a portable phone charger on a modern desk next to a laptop and coffee cup, minimalist office environment, natural daylight from window, realistic scene, professional product photography style" \
   --aspect-ratio "16:9" \
   --resolution "2K"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Engineer"
+  short_description: "Develop product concepts, CAD and prototype handoffs"
+  default_prompt: "Use $product-engineer-agent to take this product brief through design and a mechanical review for a first prototype."

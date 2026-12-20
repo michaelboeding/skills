@@ -1,0 +1,9 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "id": "aeabcca1-67c5-4c69-8b5a-2a24bb8e65c7",
+  "author": "Michael Boeding",
+  "description": {"": "Build a rectangular tray in a new unsaved design from a local JSON recipe."},
+  "version": "1.0.0",
+  "supportedOS": "windows|mac"
+}

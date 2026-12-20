@@ -1,0 +1,4 @@
+interface:
+  display_name: "Injection Molding"
+  short_description: "Review plastic parts for injection molding risks"
+  default_prompt: "Use $injection-molding to review this housing for draft, undercuts and wall transitions and propose changes before tooling."

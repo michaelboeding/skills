@@ -1,6 +1,6 @@
 # Skills
 
-> **Version 5.30.0** - Added search-trend-product-scout: turn category search trends and customer problems into ranked product ideas and illustrated reports
+> **Version 5.31.0** - Added seven mechanical engineering skills and connected them to product-engineer-agent for Fusion 360 and other CAD workflows
 
 Personal collection of agent skills using the open [SKILL.md standard](https://agentskills.io). Works with Claude Code and other AI assistants.
 
@@ -166,7 +166,7 @@ export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account.json"
 │  │ patent-lawyer-agent │  │ product-engineer-   │  │ video-producer-     │ │
 │  │   5 sub-agents      │  │     agent           │  │     agent           │ │
 │  │   uses: image-gen   │  │   5 sub-agents      │  │   uses: video-gen   │ │
-│  │         chart-gen   │  │   uses: image-gen   │  │         voice-gen   │ │
+│  │         chart-gen   │  │   uses: CAD, DFM    │  │         voice-gen   │ │
 │  └─────────────────────┘  └─────────────────────┘  └─────────────────────┘ │
 │  ┌─────────────────────┐                                                    │
 │  │ patent-prosecution- │                                                    │
@@ -220,6 +220,24 @@ Base skills are focused tools that do one thing well. They can be used directly 
 | [pptx](skills/pptx/) | Create/edit PowerPoint (advanced) | None (`npm install pptxgenjs`) |
 | [xlsx](skills/xlsx/) | Create/edit Excel spreadsheets | None |
 | [pdf](skills/pdf/) | PDF forms, extraction, validation | None |
+
+---
+
+## Mechanical Engineering Skills
+
+Use each skill independently or select the stages you need through [product-engineer-agent](skills/product-engineer-agent/). Each folder includes a workflow, an editable template, a focused reference, a Python helper and tests.
+
+| Skill | What It Does |
+|-------|--------------|
+| [mechanical-design](skills/mechanical-design/) | Build and revise parametric parts and assemblies, preserve interfaces and verify native and STEP handoffs |
+| [enclosure-design](skills/enclosure-design/) | Place boards, batteries, harnesses and seals, then check clearance, access and closure |
+| [3d-printing](skills/3d-printing/) | Check STL geometry and prepare material-specific plates and fit trials |
+| [mechanical-review](skills/mechanical-review/) | Review motion, fit, tolerance chains and readiness with evidence and retest criteria |
+| [injection-molding](skills/injection-molding/) | Assess plastic part draft, undercuts, walls, bosses, ribs and molding risks |
+| [mold-design](skills/mold-design/) | Plan core and cavity geometry, actions, cooling, gates and ejection |
+| [manufacturing-rfq](skills/manufacturing-rfq/) | Prepare a draft quote package and check attachment coverage against part revisions |
+
+Fusion 360 is the default for a new model. Keep the existing CAD tool when revising a native design. The [CAD workflow](skills/mechanical-design/references/cad-workflow.md) covers Fusion scripts, alternate modelers, editable sources and geometry readback. No API key is needed for these checks. For a single skill, copy its entire folder. For the coordinated workflow, install the seven folders alongside `product-engineer-agent`.
 
 ---
 
@@ -288,7 +306,7 @@ Business analysis, research, and strategy:
 |-------|--------------|------------|-------------|
 | [cmo-agent](skills/cmo-agent/) | AI CMO: SEO audit, content, Reddit, HN, X growth | 6 (seo, geo, content-writer, reddit, hackernews, x) | site_audit.py, chart-generation |
 | [brand-research-agent](skills/brand-research-agent/) | Analyze brands from websites | 5 (visual, voice, product, audience, competitive) | None |
-| [product-engineer-agent](skills/product-engineer-agent/) | Design products with specs + visuals | 5 (industrial, mechanical, user, manufacturing, innovation) | image-generation |
+| [product-engineer-agent](skills/product-engineer-agent/) | Develop concepts, specs, CAD, prototypes and quote packages | 5 (industrial, mechanical, user, manufacturing, innovation) | [Engineering skills](#mechanical-engineering-skills), optional image-generation |
 | [market-researcher-agent](skills/market-researcher-agent/) | Research markets (TAM/SAM/SOM) | 4 (trend, consumer, industry, opportunity) | chart-generation |
 | [patent-lawyer-agent](skills/patent-lawyer-agent/) | Patent drafting + IP guidance | 5 (prior-art, patentability, claims, strategy, drafter) | image-generation |
 | [patent-prosecution-agent](skills/patent-prosecution-agent/) | Office action responses + prosecution | 5 (analyzer, strategist, amendment-drafter, argument-writer, distinguisher) | patent-lawyer-agent |
@@ -513,14 +531,14 @@ Focus: Web scraping, pattern extraction, structured brand profile output.
 
 ### Product Engineers (for product-engineer-agent)
 
-5 specialized engineering perspectives + visual generation:
+Five specialists cover product decisions. The [engineering workflow](skills/product-engineer-agent/references/engineering-workflow.md) connects those decisions to CAD, prototypes and supplier drafts.
 
 | Agent | Focus |
 |-------|-------|
 | `industrial-designer` | Form, ergonomics, aesthetics + **generates concept renders** |
-| `mechanical-engineer` | Mechanism, materials, assembly + **generates exploded views** |
+| `mechanical-engineer` | Mechanism, assembly, materials and CAD-derived views |
 | `user-researcher` | User needs, pain points, usability |
-| `manufacturing-advisor` | Feasibility, costs, production |
+| `manufacturing-advisor` | Process feasibility, part DFM, tooling and quote scope |
 | `innovation-scout` | Existing solutions, patents, differentiation |
 
 ### Market Researchers (for market-researcher-agent)
@@ -625,6 +643,62 @@ These agents are invoked automatically by their skills and should not be called 
 ---
 
 ## Usage Examples
+
+### Mechanical engineering
+
+Start with an idea or a specific design revision. Each of these is a separate example.
+
+```text
+Use mechanical-design to move these mounting holes in Fusion 360.
+Preserve the exterior and check the revised STEP against the native file.
+
+Use enclosure-design to fit this PCB and battery into my existing case.
+Show the cable bend and the tightest point during lid removal.
+
+Use 3d-printing to prepare an empty housing for a fit test.
+Separate rigid and flexible plates and verify the exported scale.
+
+Use mechanical-review to check this assembly and signed tolerance chain.
+Give me the limiting gap and the first physical test.
+
+Use injection-molding to review this cover for straight pull, sink and draft.
+Keep the gasket surface fixed.
+
+Use mold-design to compare two splits for the side port.
+Show slide travel, the feed path and where ejector marks would land.
+
+Use manufacturing-rfq to draft quotes for 500 and 5,000 units.
+Separate tooling and recurring costs and flag missing drawing revisions.
+```
+
+#### Try the same model in two tools
+
+For Fusion, run [TrayStudy](skills/mechanical-design/scripts/TrayStudy/) in Scripts and Add-Ins and select [tray.json](skills/mechanical-design/assets/tray.json). It creates a new unsaved design. [FusionInspection](skills/mechanical-design/scripts/FusionInspection/) writes a local inventory of the active design. See the [native script guide](skills/mechanical-design/references/cad-workflow.md) for verification steps.
+
+For the portable example, use an environment with CadQuery, NumPy and trimesh. Run from the repository root with a new output directory.
+
+```bash
+python3 skills/mechanical-design/scripts/TrayStudy/TrayStudy.py skills/mechanical-design/assets/tray.json /tmp/tray-study
+python3 skills/mechanical-design/scripts/inspect_step.py /tmp/tray-study/StudyTray-P1.step
+python3 skills/3d-printing/scripts/check_stl.py /tmp/tray-study/StudyTray-P1.stl --expected-mm 80 48 18 --tolerance-mm 0.01
+python3 skills/injection-molding/scripts/draft_screen.py step /tmp/tray-study/StudyTray-P1.step --pull 0 0 1 --limit-deg 1
+```
+
+The synthetic tray is 80 × 48 × 18 mm. Its STEP should reopen as one solid of 17,288 mm³. Eight straight walls fall below the example threshold. The separate [tolerance example](skills/mechanical-review/assets/stack.csv) deliberately misses the minimum gap. These fixtures exercise the checks and leave production requirements to the actual design.
+
+#### Test the helpers
+
+The enclosure, tolerance, mold motion and RFQ checks use the Python standard library. The STEP examples require CadQuery and the STL check uses NumPy and trimesh. These dependencies are optional for other workflows.
+
+```bash
+for skill in mechanical-design enclosure-design 3d-printing mechanical-review injection-molding mold-design manufacturing-rfq; do
+  python3 -B -m unittest discover -s "skills/$skill/scripts" || exit 1
+done
+```
+
+The Python tests use synthetic inputs. Native Fusion execution, slicer projects, physical trials and supplier qualification require separate verification.
+
+---
 
 ### search-trend-product-scout
 
@@ -1105,7 +1179,7 @@ what's the brand voice for Stripe?
 
 ### product-engineer-agent
 
-Design new products with specs and visuals:
+Develop concepts and coordinate the requested design stages.
 
 ```
 design a new portable phone charger
@@ -1117,6 +1191,10 @@ create a product spec for a pet feeding device
 design a modular desk organizer and show me concept renders
 
 create an exploded view of my product design
+
+Use product-engineer-agent to take this board and case from Fusion 360
+through a fit prototype and part DFM review. Preserve the port datums.
+Show the critical sections and list open risks before tooling.
 ```
 
 ### market-researcher-agent

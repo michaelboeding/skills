@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanical Design"
+  short_description: "Build and verify editable CAD parts and assemblies"
+  default_prompt: "Use $mechanical-design to revise this Fusion 360 model, preserve its mounting interfaces, and verify the native and STEP exports."

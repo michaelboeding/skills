@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanical Review"
+  short_description: "Audit CAD fit, motion, tolerances and release risks"
+  default_prompt: "Use $mechanical-review to review this assembly for fit, service motion and tolerance risks before prototyping."

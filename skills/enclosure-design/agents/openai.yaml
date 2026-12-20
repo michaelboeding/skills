@@ -1,0 +1,4 @@
+interface:
+  display_name: "Enclosure Design"
+  short_description: "Fit electronics, seals and hardware into housings"
+  default_prompt: "Use $enclosure-design to fit this PCB and battery into a serviceable housing and check the connector, seal and lid removal."

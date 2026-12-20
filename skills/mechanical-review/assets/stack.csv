@@ -1,0 +1,4 @@
+id,sign,min_mm,nominal_mm,max_mm,source
+Lid underside,+,17.85,18.00,18.10,Example P1 relative to outside base
+Standoff seat,-,4.90,5.00,5.05,Example P1 relative to outside base
+Populated board height,-,12.00,12.20,12.35,Example P1 from seat

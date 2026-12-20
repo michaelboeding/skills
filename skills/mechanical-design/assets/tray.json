@@ -1,0 +1,12 @@
+{
+  "part": "StudyTray",
+  "revision": "P1",
+  "units": "mm",
+  "parameters": {
+    "trayLength": 80,
+    "trayWidth": 48,
+    "trayHeight": 18,
+    "wallSize": 2,
+    "baseSize": 2.5
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Printing"
+  short_description: "Prepare verified meshes and prototype print plates"
+  default_prompt: "Use $3d-printing to prepare these housings for a fit test, split the plates by material and check each mesh."

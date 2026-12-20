@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mold Design"
+  short_description: "Plan tooling splits, actions, cooling and ejection"
+  default_prompt: "Use $mold-design to lay out a tool concept for this molded part and check the opening and ejection sequence."

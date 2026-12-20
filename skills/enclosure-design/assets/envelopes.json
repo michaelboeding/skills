@@ -1,0 +1,15 @@
+{
+  "revision": "P1",
+  "units": "mm",
+  "inside_min": [2, 2, 2.5],
+  "inside_max": [78, 46, 18],
+  "items": [
+    {
+      "id": "PCB with components",
+      "extent_min": [4, 4, 5],
+      "extent_max": [76, 44, 17.4],
+      "need_min": [1, 1, 1],
+      "need_max": [1, 1, 0.5]
+    }
+  ]
+}

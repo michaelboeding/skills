@@ -1,0 +1,58 @@
+{
+  "product": {
+    "name": "Product Name",
+    "tagline": "One-line description",
+    "problem_solved": "Core problem it addresses",
+    "target_user": "Who it's for",
+    "category": "Product category"
+  },
+  "design": {
+    "form_factor": "Physical description",
+    "dimensions": "L x W x H",
+    "weight": "Estimated weight",
+    "materials": ["Material 1", "Material 2"],
+    "colors": ["Primary options"],
+    "key_interactions": ["How users interact with it"]
+  },
+  "features": {
+    "must_have": [
+      {"feature": "Feature 1", "rationale": "Why it's essential"}
+    ],
+    "should_have": [
+      {"feature": "Feature 2", "rationale": "High value add"}
+    ],
+    "could_have": [
+      {"feature": "Feature 3", "rationale": "Nice to have"}
+    ]
+  },
+  "technical": {
+    "mechanism": "How it works",
+    "power_source": "Battery/plug/manual/etc.",
+    "electronics": "Any electronic components",
+    "software": "Any software/firmware needed"
+  },
+  "manufacturing": {
+    "primary_method": "Main manufacturing process",
+    "estimated_bom": [
+      {"component": "Part 1", "estimated_cost": "$X"}
+    ],
+    "unit_cost_estimates": {
+      "100_units": "$XX",
+      "1000_units": "$XX",
+      "10000_units": "$XX"
+    },
+    "complexity": "Low/Medium/High"
+  },
+  "market": {
+    "similar_products": ["Competitor 1", "Competitor 2"],
+    "differentiators": ["What makes this unique"],
+    "price_positioning": "Budget/Mid/Premium",
+    "target_msrp": "$XX"
+  },
+  "next_steps": [
+    "1. Validate with potential users",
+    "2. Create detailed CAD model",
+    "3. Build first prototype",
+    "4. Patent search (if applicable)"
+  ]
+}

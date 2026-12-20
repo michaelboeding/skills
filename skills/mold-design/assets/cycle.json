@@ -1,0 +1,15 @@
+{
+  "revision": "ToolStudy-T1",
+  "units": "mm",
+  "slides": [
+    {
+      "id": "Port",
+      "release_axis": [1, 0, 0],
+      "travel_mm": [6, 0, 0],
+      "engagement_mm": 4,
+      "allowance_mm": 1,
+      "clear_before": "open"
+    }
+  ],
+  "sequence": ["withdraw:Port", "open", "eject", "return_ejectors", "reset:Port", "close"]
+}

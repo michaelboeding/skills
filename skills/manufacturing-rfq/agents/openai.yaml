@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manufacturing RFQ"
+  short_description: "Prepare and check revisioned supplier quote packages"
+  default_prompt: "Use $manufacturing-rfq to prepare a draft RFQ for these parts at two volumes and check the attachment list."
