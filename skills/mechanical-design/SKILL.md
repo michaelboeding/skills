@@ -22,6 +22,12 @@ Read [the CAD workflow](references/cad-workflow.md) for the selected tool and ve
 3. For mechanisms, trace the load path through joints to supports. Specify intended degrees of freedom, stops and access for installation and removal. Check thread form, insert engagement, edge distance and tool clearance against actual hardware data. Label simplified threads and model envelopes.
 4. Regenerate and inspect the result. Sample a meaningful alternate parameter value on a copy when editability matters. Compare protected geometry and section the limiting interface. Recheck insertion and removal, including near the start and end of motion.
 
+## Blender form studies
+
+Use Blender for freeform grips, sculpted transitions, procedural detail and visual variants. Keep a named CAD reference and an editable study in separate collections. Check units, two landmarks and handedness before fitting the surfaces. With `blender-modeling` available, compare evaluated bounds against the source. Return approved profiles, section planes and offsets to the design owner.
+
+For dimension-controlled parts, rebuild the selected surfaces in Fusion 360 or the original CAD tool. Recheck mating faces, tolerances, wall sections and motion on that revision. For a mesh-only concept or print, retain the editable `.blend` and verify the actual exported mesh.
+
 ## Run a portable example
 
 To adapt the rectangular tray example, copy [the millimetre recipe](assets/tray.json) and change its part ID, revision and driving values. [TrayStudy](scripts/TrayStudy/TrayStudy.py) runs inside Fusion or via CadQuery. Its scope is one open, square-cornered tray. Add real interfaces and process features for an actual product.

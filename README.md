@@ -1,6 +1,6 @@
 # Skills
 
-> **Version 5.31.0** - Added seven mechanical engineering skills and connected them to product-engineer-agent for Fusion 360 and other CAD workflows
+> **Version 5.32.0** - Added industrial design, Blender modeling and engineering visualization for concepts, product videos and CAD handoffs
 
 Personal collection of agent skills using the open [SKILL.md standard](https://agentskills.io). Works with Claude Code and other AI assistants.
 
@@ -229,6 +229,9 @@ Use each skill independently or select the stages you need through [product-engi
 
 | Skill | What It Does |
 |-------|--------------|
+| [industrial-design](skills/industrial-design/) | Develop and compare exterior shapes, interactions, ergonomics, colors and finishes |
+| [blender-modeling](skills/blender-modeling/) | Build editable Blender product studies, import positioned CAD meshes and check evaluated geometry |
+| [engineering-visualization](skills/engineering-visualization/) | Render product stills, turntables, exploded views and assembly videos from actual 3D geometry |
 | [mechanical-design](skills/mechanical-design/) | Build and revise parametric parts and assemblies, preserve interfaces and verify native and STEP handoffs |
 | [enclosure-design](skills/enclosure-design/) | Place boards, batteries, harnesses and seals, then check clearance, access and closure |
 | [3d-printing](skills/3d-printing/) | Check STL geometry and prepare material-specific plates and fit trials |
@@ -237,7 +240,7 @@ Use each skill independently or select the stages you need through [product-engi
 | [mold-design](skills/mold-design/) | Plan core and cavity geometry, actions, cooling, gates and ejection |
 | [manufacturing-rfq](skills/manufacturing-rfq/) | Prepare a draft quote package and check attachment coverage against part revisions |
 
-Fusion 360 is the default for a new model. Keep the existing CAD tool when revising a native design. The [CAD workflow](skills/mechanical-design/references/cad-workflow.md) covers Fusion scripts, alternate modelers, editable sources and geometry readback. No API key is needed for these checks. For a single skill, copy its entire folder. For the coordinated workflow, install the seven folders alongside `product-engineer-agent`.
+Use Blender for product concepts, freeform modeling, renders and video. Fusion 360 is the default for new dimensioned parts and assemblies. Keep the original authoring tool for an existing master. All seven mechanical workflows include guidance on when to use Blender and which checks belong in CAD or the slicer. The [CAD workflow](skills/mechanical-design/references/cad-workflow.md) covers Fusion scripts, alternate modelers, editable sources and geometry readback. No API key is needed for these checks. For a single skill, copy its entire folder. For the coordinated workflow, install the ten folders alongside `product-engineer-agent`.
 
 ---
 
@@ -306,7 +309,7 @@ Business analysis, research, and strategy:
 |-------|--------------|------------|-------------|
 | [cmo-agent](skills/cmo-agent/) | AI CMO: SEO audit, content, Reddit, HN, X growth | 6 (seo, geo, content-writer, reddit, hackernews, x) | site_audit.py, chart-generation |
 | [brand-research-agent](skills/brand-research-agent/) | Analyze brands from websites | 5 (visual, voice, product, audience, competitive) | None |
-| [product-engineer-agent](skills/product-engineer-agent/) | Develop concepts, specs, CAD, prototypes and quote packages | 5 (industrial, mechanical, user, manufacturing, innovation) | [Engineering skills](#mechanical-engineering-skills), optional image-generation |
+| [product-engineer-agent](skills/product-engineer-agent/) | Develop concepts, Blender visuals, CAD, prototypes and quote packages | 5 (industrial, mechanical, user, manufacturing, innovation) | [Engineering skills](#mechanical-engineering-skills), optional image-generation |
 | [market-researcher-agent](skills/market-researcher-agent/) | Research markets (TAM/SAM/SOM) | 4 (trend, consumer, industry, opportunity) | chart-generation |
 | [patent-lawyer-agent](skills/patent-lawyer-agent/) | Patent drafting + IP guidance | 5 (prior-art, patentability, claims, strategy, drafter) | image-generation |
 | [patent-prosecution-agent](skills/patent-prosecution-agent/) | Office action responses + prosecution | 5 (analyzer, strategist, amendment-drafter, argument-writer, distinguisher) | patent-lawyer-agent |
@@ -531,11 +534,11 @@ Focus: Web scraping, pattern extraction, structured brand profile output.
 
 ### Product Engineers (for product-engineer-agent)
 
-Five specialists cover product decisions. The [engineering workflow](skills/product-engineer-agent/references/engineering-workflow.md) connects those decisions to CAD, prototypes and supplier drafts.
+Five specialists cover product decisions. The [engineering workflow](skills/product-engineer-agent/references/engineering-workflow.md) connects those decisions to Blender concepts and video, CAD, prototypes and supplier drafts.
 
 | Agent | Focus |
 |-------|-------|
-| `industrial-designer` | Form, ergonomics, aesthetics + **generates concept renders** |
+| `industrial-designer` | Form, ergonomics, material choices and matched Blender concept views |
 | `mechanical-engineer` | Mechanism, assembly, materials and CAD-derived views |
 | `user-researcher` | User needs, pain points, usability |
 | `manufacturing-advisor` | Process feasibility, part DFM, tooling and quote scope |
@@ -671,6 +674,30 @@ Use manufacturing-rfq to draft quotes for 500 and 5,000 units.
 Separate tooling and recurring costs and flag missing drawing revisions.
 ```
 
+#### Product concepts and Blender video
+
+```text
+Use industrial-design to compare a gloved dial with a flush rocker.
+Keep the board and charger opening fixed. Show both concepts at the same scale.
+
+Use blender-modeling to build an editable exterior around these STEP-derived
+meshes. Preserve the mounting faces and create a softer grip transition.
+
+Use engineering-visualization to turn my Blender assembly into a product still
+and a four-second turntable. Keep the selected revision and existing materials.
+```
+
+The example below builds an editable field dial in Blender, renders an exploded view sequence and encodes a silent MP4. Run from the repository root with Blender 4.5 LTS, Python 3, FFmpeg with libx264 and ffprobe. Use new output folders. On macOS substitute `/Applications/Blender.app/Contents/MacOS/Blender` for `blender` when needed.
+
+```bash
+python3 skills/industrial-design/scripts/compare_concepts.py skills/industrial-design/assets/concepts.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python skills/blender-modeling/scripts/product_scene.py -- --build skills/blender-modeling/assets/field-dial.json --out /tmp/dial-study
+blender -b --factory-startup --disable-autoexec /tmp/dial-study/product.blend --python-exit-code 1 --python skills/engineering-visualization/scripts/studio.py -- skills/engineering-visualization/assets/exploded.json /tmp/dial-view
+python3 skills/engineering-visualization/scripts/encode.py /tmp/dial-view /tmp/dial.mp4
+```
+
+Use [the hero recipe](skills/engineering-visualization/assets/hero.json) for a still or [the turntable](skills/engineering-visualization/assets/turntable.json) for a full revolution. Keep a separate output folder per shot. The [mesh exchange guide](skills/blender-modeling/references/cad-exchange.md) covers CAD imports and scale. The [shot guide](skills/engineering-visualization/references/shot-guide.md) explains the difference between illustrative offsets and verified motion.
+
 #### Try the same model in two tools
 
 For Fusion, run [TrayStudy](skills/mechanical-design/scripts/TrayStudy/) in Scripts and Add-Ins and select [tray.json](skills/mechanical-design/assets/tray.json). It creates a new unsaved design. [FusionInspection](skills/mechanical-design/scripts/FusionInspection/) writes a local inventory of the active design. See the [native script guide](skills/mechanical-design/references/cad-workflow.md) for verification steps.
@@ -691,12 +718,12 @@ The synthetic tray is 80 × 48 × 18 mm. Its STEP should reopen as one solid of 
 The enclosure, tolerance, mold motion and RFQ checks use the Python standard library. The STEP examples require CadQuery and the STL check uses NumPy and trimesh. These dependencies are optional for other workflows.
 
 ```bash
-for skill in mechanical-design enclosure-design 3d-printing mechanical-review injection-molding mold-design manufacturing-rfq; do
+for skill in industrial-design blender-modeling engineering-visualization mechanical-design enclosure-design 3d-printing mechanical-review injection-molding mold-design manufacturing-rfq; do
   python3 -B -m unittest discover -s "skills/$skill/scripts" || exit 1
 done
 ```
 
-The Python tests use synthetic inputs. Native Fusion execution, slicer projects, physical trials and supplier qualification require separate verification.
+The Python tests use synthetic inputs. Run the Blender example above to exercise the actual renderer and encoder. Native Fusion execution, slicer projects, physical trials and supplier qualification require separate verification.
 
 ---
 
@@ -1191,6 +1218,10 @@ create a product spec for a pet feeding device
 design a modular desk organizer and show me concept renders
 
 create an exploded view of my product design
+
+Use product-engineer-agent to compare two housing concepts in Blender.
+Take the chosen form back into Fusion 360 and make an exploded-view video
+from the revised assembly.
 
 Use product-engineer-agent to take this board and case from Fusion 360
 through a fit prototype and part DFM review. Preserve the port datums.

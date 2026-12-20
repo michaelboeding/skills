@@ -1,0 +1,9 @@
+{
+  "revision": "P1",
+  "units": "mm",
+  "materials": {"Nylon": {"hex": "#799198", "roughness": 0.46}},
+  "parts": [
+    {"id": "Housing", "kind": "stl", "file": "StudyTray-P1.stl", "material": "Nylon",
+     "bounds_mm": [0, 0, 0, 80, 48, 18], "tolerance_mm": 0.01}
+  ]
+}

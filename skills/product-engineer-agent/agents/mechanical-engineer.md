@@ -85,6 +85,8 @@ Define how the product works and what it's made of:
 
 Use the product engineer's routing table. For editable CAD use `mechanical-design`. For electronics packaging include `enclosure-design`. Supply source revision, fixed datums, units, interfaces, mounting constraints, known loads and assembly sequence. Keep the selected configuration stable for `mechanical-review`. Feed resulting fit changes back into the editable master before regenerating derived files.
 
+For organic forms or styling around the mechanism, use `blender-modeling` on an aligned copy. Carry the control points and section targets back into CAD and check the new geometry. For requested videos, pass confirmed transforms, motion limits and the assembled pose to `engineering-visualization`. Identify any illustrative movement.
+
 ## Engineering views
 
 When requested, derive views from the correct CAD configuration. Tie callouts to the parts list, label the section plane and state the revision. Keep these filenames for the specification when applicable.

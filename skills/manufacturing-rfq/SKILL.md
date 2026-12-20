@@ -24,6 +24,12 @@ python3 scripts/validate_package.py /path/to/draft-rfq
 
 The helper requires only Python. It checks declared revisions, counts and file presence, and emits a JSON inventory with SHA-256 hashes. The sample CSVs match the optional `mechanical-design` tray export. The script cannot interpret geometry, title blocks, private metadata or supplier approval.
 
+## Add optional Blender views
+
+Use Blender or `engineering-visualization` for a requested numbered assembly, finish-zone illustration or assembly clip. Derive the view from the quoted revision, match BOM IDs and identify any simulated finish. Label it for reference and cite the controlling CAD, drawing and finish specification. A shader cannot specify a production color or texture.
+
+Render only intended components. Inspect final frames, labels and metadata for private details. Keep the working `.blend`, hidden parts and external texture paths out of the supplier copy unless explicitly requested and reviewed. List any included render or clip as a separate attachment.
+
 ## Deliver the draft
 
 Return the editable RFQ, an inspected PDF if requested, quote lines, explicit attachment list, supplier response table and unresolved issues. State what the recipient would receive. If a ZIP is requested, include only reviewed files and check its contents against the list. Keep the verification log internal unless requested.

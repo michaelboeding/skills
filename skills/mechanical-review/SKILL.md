@@ -25,6 +25,12 @@ python3 scripts/stackup.py assets/stack.csv --min-mm 0.50
 
 The example deliberately exits 1. A nominal 0.80 mm gap can fall to 0.45 mm. Exit 2 identifies invalid input. Use `--max-mm` for an upper bound. With neither limit the helper reports an interval without a verdict. Verify datum alignment and avoid double counting. See the method guide for nonlinear and dependent terms.
 
+## Visualize a finding in Blender
+
+Use Blender for a registered cutaway, motion replay or exploded explanation. With `engineering-visualization` available, pass the exact revision, occurrence IDs, coordinate frame, state and measured critical pose. Match the camera across before and after views. Preserve the installed configuration separately and distinguish real joint motion from illustrative offsets.
+
+Inspect mesh defects with `blender-modeling` when relevant. Cite the underlying distance, intersection, stack or test for each finding. Reproduce suspected CAD collisions in the controlling geometry. Smooth animation and separated parts alone cannot establish clearance.
+
 ## Deliver findings
 
 Use [assets/report-template.md](assets/report-template.md). Cite exact features and evidence for each finding. Include fixes, acceptance criteria and checks that could not be performed. For a full review, return an illustrated PDF plus editable Markdown, `Critical dimensions.csv`, `Release gates and acceptance.csv` and `Verification.json`. Embed actual sections, inspect every rendered page and report any unavailable export. For a narrow review, prioritize the finding and reproduction.

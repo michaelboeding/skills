@@ -18,6 +18,12 @@ Use the existing design, drawings, board STEP, measured components and prior not
 3. Build tray and lid as separate solids. Tie bosses, ports and seal details to stable datums. Separate hard parts from soft skins and overmolded regions. Retain a clean exterior configuration and an installed cutaway using the same source geometry.
 4. Check clearances in closed, partly assembled and service positions. Capture a section through the smallest actual clearance. Confirm that changing one interface did not move a protected seam, port or mounting face.
 
+## Explore the exterior in Blender
+
+For appearance or contact studies, use `industrial-design` and `blender-modeling` when available. Import an aligned copy of the installed parts and the keepout volumes. Keep mounting features, seam, gasket land, cable exits and charger interface fixed while shaping the grip, skin or transition between housings. Compare sections at the same stations and show closed and service poses.
+
+Return the chosen contours to the CAD master. Recheck minimum wall, connector access, seal compression and board clearance there. Keep any posed flexible regions labeled as visual studies until bend behavior is supported by evidence.
+
 ## Screen rectangular space
 
 Copy [assets/envelopes.json](assets/envelopes.json) and run from this skill directory.

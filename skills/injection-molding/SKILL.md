@@ -29,6 +29,12 @@ python3 scripts/draft_screen.py offset --height-mm 15.5 --from-deg 0 --to-deg 1
 
 The screen returns face centroids and planar angles. A negative sign may simply indicate the opposite mold half. Curved faces are unassessed and a passing magnitude can still hide an undercut. The offset is for one wall relative to a fixed neutral plane. See the guide for interpretation.
 
+## Show molding risks in Blender
+
+For a requested review image, transfer the identified surfaces, split, pull axes and no-mark regions to a registered display mesh. Use `engineering-visualization` when available. For a draft overlay, use geometric face normals in the same frame as the pull vector. For a thickness map, use actual sampled section distances. Include units, legend, method and unassessed areas. Remap changed face IDs by verified geometry after tessellation.
+
+Use Blender views to explain the risk. Confirm the critical faces, undercut withdrawal, thickness and required draft on the source model. Shading normals and artistic gradients cannot supply those measurements.
+
 ## Deliver the review
 
 Use [assets/report-template.md](assets/report-template.md). For a full DFM report include annotated views, a feature register, material and supplier references, open decisions, the measured JSON and any changed CAD. Provide an illustrated PDF and editable source for a formal review, inspecting the rendered pages. Separate confirmed geometry issues from process hypotheses. Pass the selected revision, pull axes, proposed split, mark restrictions and remaining actions into tooling work.

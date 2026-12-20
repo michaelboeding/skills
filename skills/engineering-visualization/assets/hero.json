@@ -1,0 +1,29 @@
+{
+  "revision": "C1",
+  "kind": "still",
+  "subjects": [
+    "Grip",
+    "Band",
+    "Cover",
+    "Seat",
+    "Trim",
+    "Dial",
+    "DialFace",
+    "Index",
+    "Inset",
+    "Key",
+    "KeyMark",
+    "Level1",
+    "Level2",
+    "Level3",
+    "Level4"
+  ],
+  "mm_per_unit": 1,
+  "width": 1280,
+  "height": 900,
+  "frames": 1,
+  "fps": 24,
+  "samples": 24,
+  "azimuth_deg": 28,
+  "elevation_deg": 41
+}

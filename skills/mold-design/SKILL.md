@@ -28,6 +28,12 @@ python3 scripts/check_motion.py assets/cycle.json
 
 The standard-library helper checks declared event order and projected linear withdrawal against engagement plus allowance. Exit 1 flags a conflict and exit 2 invalid input. Use [the tool layout guide](references/tool-layout.md) to determine applicability. A sequence check cannot establish physical clearance or validate a machine program.
 
+## Animate the tool in Blender
+
+For a motion review, give each mold half, slide, lifter, pin group and molded part its own identity. Preserve the closed pose, origin, axes, stops and actual strokes. Key each event using the checked cycle and inspect the transitions at shutoffs, return and re-engagement. Use `engineering-visualization` for camera setup and delivery when available.
+
+The generic exploded preset moves parts together. Use a custom timeline for a sequenced mold cycle. Distinguish explanatory timing from machine timing and return any suspected contact to the CAD motion or swept-volume check.
+
 ## Deliver to engineering
 
 Use [assets/report-template.md](assets/report-template.md) for the tooling study. Include actual split and section views, a component and action register, revisioned CAD when built, cycle checks, toolmaker questions and trial acceptance criteria. Mark assumptions, unsupported press limits and any analysis pending. For formal reviews embed annotated views in an inspected PDF with editable source. Carry quote scope to `manufacturing-rfq` if requested. Keep steel release and press operation outside a concept study.

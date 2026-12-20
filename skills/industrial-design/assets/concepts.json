@@ -1,0 +1,28 @@
+{
+  "requirements": ["Width at most 95 mm", "Separate primary control"],
+  "weights": {"Tactile contrast": 3, "Low profile": 2},
+  "concepts": [
+    {
+      "id": "C1 Field dial",
+      "checks": {
+        "Width at most 95 mm": {"state": "pass", "basis": "94 mm concept envelope along X"},
+        "Separate primary control": {"state": "pass", "basis": "Key and dial are separate parts"}
+      },
+      "ratings": {
+        "Tactile contrast": {"score": 5, "basis": "Hypothesis from distinct rotary and press shapes"},
+        "Low profile": {"score": 2, "basis": "The proud dial adds height above the shell"}
+      }
+    },
+    {
+      "id": "C2 Thumb rocker",
+      "checks": {
+        "Width at most 95 mm": {"state": "open", "basis": "Guard overhang has no measured dimension"},
+        "Separate primary control": {"state": "pass", "basis": "Independent key beside a recessed rocker"}
+      },
+      "ratings": {
+        "Tactile contrast": {"score": 3, "basis": "Adjacent push surfaces may feel similar in gloves"},
+        "Low profile": {"score": 5, "basis": "Recessed switch is designed to sit below the rim"}
+      }
+    }
+  ]
+}

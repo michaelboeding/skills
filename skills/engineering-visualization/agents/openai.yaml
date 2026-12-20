@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Visualization"
+  short_description: "Render product stills, turntables and exploded views"
+  default_prompt: "Use $engineering-visualization to make a Blender studio render and a short exploded-view video of this assembly."

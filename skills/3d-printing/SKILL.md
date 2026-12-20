@@ -23,6 +23,12 @@ python3 scripts/check_stl.py /path/to/StudyTray-P1.stl --expected-mm 80 48 18 --
 
 The check reports edge use, disconnected shells, winding, signed volume, degenerate and duplicate triangles, and size. Exit 1 flags a problem. It joins exactly coincident vertices in memory. It cannot prove the absence of self-intersections, internal voids, unsupported geometry or printer issues. For multi-shell objects and 3MF use the slicer and an appropriate geometry checker.
 
+## Inspect or repair a mesh in Blender
+
+Use Blender for a mesh-first prototype, sculpted shape or local repair. With `blender-modeling` available, capture the original mesh bounds and edge counts before cleanup. On a copy, inspect face orientation, non-manifold selections, disconnected islands and self-intersections. Identify intentional openings before filling holes. Record any merge distance in physical units. Protect bores, flat seals and mating edges from remeshing.
+
+Export the evaluated print geometry with the intended modifiers and unit conversion. Reopen it, compare XYZ and a known interface, rerun the relevant mesh checks and confirm scale in the slicer. Report which changes belong only to the print copy.
+
 ## Deliver the trial
 
 Use [assets/report-template.md](assets/report-template.md) for print and fit notes. Include separate meshes and, when the target slicer is available and requested, numbered 3MF projects grouped by material and build sequence. Reopen each saved project in the target slicer, verify settings and inspect layers. Distinguish a geometry-only 3MF from a configured project. Identify estimates and untested steps.

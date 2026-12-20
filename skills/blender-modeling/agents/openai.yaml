@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Modeling"
+  short_description: "Build editable product concepts and inspect CAD meshes"
+  default_prompt: "Use $blender-modeling to build an editable Blender concept, preserve the supplied interfaces and verify scale against the reference."

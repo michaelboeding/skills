@@ -1,0 +1,101 @@
+{
+  "revision": "C1",
+  "kind": "explode",
+  "subjects": [
+    "Grip",
+    "Band",
+    "Cover",
+    "Seat",
+    "Trim",
+    "Dial",
+    "DialFace",
+    "Index",
+    "Inset",
+    "Key",
+    "KeyMark",
+    "Level1",
+    "Level2",
+    "Level3",
+    "Level4"
+  ],
+  "mm_per_unit": 1,
+  "width": 960,
+  "height": 720,
+  "frames": 72,
+  "fps": 24,
+  "samples": 12,
+  "azimuth_deg": 28,
+  "elevation_deg": 41,
+  "offsets_mm": {
+    "Band": [
+      0,
+      0,
+      6
+    ],
+    "Cover": [
+      0,
+      0,
+      13
+    ],
+    "Seat": [
+      0,
+      0,
+      22
+    ],
+    "Trim": [
+      0,
+      0,
+      22
+    ],
+    "Dial": [
+      0,
+      0,
+      34
+    ],
+    "DialFace": [
+      0,
+      0,
+      34
+    ],
+    "Index": [
+      0,
+      0,
+      34
+    ],
+    "Inset": [
+      0,
+      0,
+      22
+    ],
+    "Key": [
+      0,
+      0,
+      32
+    ],
+    "KeyMark": [
+      0,
+      0,
+      32
+    ],
+    "Level1": [
+      0,
+      0,
+      32
+    ],
+    "Level2": [
+      0,
+      0,
+      32
+    ],
+    "Level3": [
+      0,
+      0,
+      32
+    ],
+    "Level4": [
+      0,
+      0,
+      32
+    ]
+  }
+}

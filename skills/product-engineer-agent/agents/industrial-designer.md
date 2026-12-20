@@ -78,7 +78,7 @@ Design the physical and experiential aspects of the product:
 
 ## Generating Product Visuals
 
-For requested concept visuals, use the available `image-generation` skill or host image tool. Respect protected features, label concepts and reconcile the result with the selected revision. Use CAD views for measured evidence.
+Use `industrial-design` for form alternatives, interaction and finish decisions. Preserve protected dimensions and hand the selected direction to the mechanical engineer. For requested 3D concepts use `blender-modeling` and `engineering-visualization`. Keep the editable scene, use matched views, and label appearance choices and provisional mechanisms. For requested free-standing illustrations or lifestyle context, the available `image-generation` skill or host image tool can use the prompts below. Use controlled geometry for measured evidence.
 
 ### Images to Generate
 
@@ -89,7 +89,7 @@ For requested concept visuals, use the available `image-generation` skill or hos
 | **In-Context** | Product in use environment | When requested |
 | **Lifestyle Shot** | Product with user | If user interaction is key |
 
-### Required Visual Style
+### Suggested concept image style
 
 ```
 Style: Product design concept render

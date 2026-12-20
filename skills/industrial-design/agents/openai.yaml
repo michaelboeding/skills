@@ -1,0 +1,4 @@
+interface:
+  display_name: "Industrial Design"
+  short_description: "Compare product forms, ergonomics and finishes"
+  default_prompt: "Use $industrial-design to develop two distinct exterior concepts around this board and recommend one to prototype."
